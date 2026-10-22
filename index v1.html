@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steph-Bryan · Designer. Builder. Hunter.</title>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--bg2:#0b0e18;--surf:#101420;--bdr:rgba(255,255,255,0.06);--blue:#3B82F6;--blue2:#60A5FA;--red:#EF4444;--w:#EEF2FF;--dim:#6A7B9A;--dim2:#8898b8;--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.09);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+::-webkit-scrollbar{width:2px;}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--w);line-height:1.65;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cursor{position:fixed;width:70px;height:70px;border-radius:50%;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.4);backdrop-filter:blur(6px);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:screen;}
+#cursor.hov{width:100px;height:100px;background:rgba(59,130,246,0.18);}
+#cdot{position:fixed;width:4px;height:4px;border-radius:50%;background:var(--blue2);pointer-events:none;z-index:10000;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--blue);}
+@media(max-width:900px){#cursor,#cdot{display:none;}body{cursor:auto;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:22px 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,9,15,0.8);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,0.04);}
+.nav-logo{font-family:'Climate Crisis',display;font-size:20px;letter-spacing:3px;color:var(--w);text-decoration:none;}
+.nav-logo span{color:var(--blue);}
+.hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;}
+.hamburger span{display:block;width:26px;height:1.5px;background:var(--w);transition:all .3s;transform-origin:center;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+@media(max-width:600px){nav{padding:18px 24px;}}
+
+/* MENU */
+.menu-overlay{position:fixed;inset:0;background:rgba(5,7,12,0.97);backdrop-filter:blur(30px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:80px 40px 40px;}
+.menu-overlay.open{opacity:1;pointer-events:all;}
+.menu-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;max-width:600px;}
+.menu-links a{font-family:'Climate Crisis',display;font-size:clamp(28px,6vw,66px);color:var(--dim);text-decoration:none;transition:color .2s,transform .2s;display:flex;align-items:center;gap:16px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);width:100%;line-height:1.2;}
+.menu-links a:hover{color:var(--w);transform:translateX(10px);}
+.ml{font-family:'DM Mono',monospace;font-size:10px;color:var(--blue);letter-spacing:2px;flex-shrink:0;}
+.menu-foot{margin-top:36px;font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 700px at 75% 40%,rgba(59,130,246,0.07),transparent 65%),radial-gradient(ellipse 600px 500px at 5% 90%,rgba(239,68,68,0.05),transparent 60%),#07090f;pointer-events:none;}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);background-size:55px 55px;pointer-events:none;}
+.deco-svg{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.hero-left{position:relative;z-index:2;padding:160px 60px 80px;display:flex;flex-direction:column;justify-content:center;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:22px;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--blue);}
+.hero-name{font-family:'Climate Crisis',display;font-size:clamp(54px,7.5vw,108px);line-height:0.9;letter-spacing:-2px;margin-bottom:30px;}
+.hero-name .l1{display:block;color:var(--w);}
+.hero-name .l2{display:block;color:var(--blue);}
+.hero-tagline{font-size:15px;color:var(--dim2);max-width:380px;line-height:1.8;margin-bottom:44px;}
+.hero-tagline strong{color:var(--w);}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-p{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 26px;background:var(--blue);color:#fff;border:none;border-radius:6px;cursor:pointer;text-decoration:none;transition:all .22s;font-weight:600;}
+.btn-p:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,0.3);}
+.btn-wa{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 22px;background:rgba(34,197,94,0.1);color:#4ade80;border:1px solid rgba(34,197,94,0.3);border-radius:6px;cursor:pointer;text-decoration:none;transition:all .22s;display:flex;align-items:center;gap:8px;}
+.btn-wa:hover{background:rgba(34,197,94,0.18);transform:translateY(-2px);}
+.btn-g{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 26px;background:transparent;color:var(--dim2);border:1px solid var(--bdr);border-radius:6px;cursor:pointer;text-decoration:none;transition:all .22s;}
+.btn-g:hover{border-color:rgba(59,130,246,0.4);color:var(--blue);}
+.hero-right{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.photo-wrap{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;}
+.hero-photo{width:90%;height:100%;object-fit:cover;object-position:top center;filter:contrast(1.05) saturate(0.8);mix-blend-mode:luminosity;opacity:0.92;mask-image:linear-gradient(to bottom,transparent 0%,black 6%,black 80%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 6%,black 80%,transparent 100%);}
+.orbit{position:absolute;border-radius:50%;border:1px solid transparent;pointer-events:none;top:50%;left:50%;}
+.orb1{width:380px;height:380px;border-color:rgba(59,130,246,0.28);box-shadow:0 0 50px rgba(59,130,246,0.1);animation:spin 20s linear infinite;transform:translate(-50%,-50%);}
+.orb2{width:530px;height:530px;border-color:rgba(239,68,68,0.18);box-shadow:0 0 35px rgba(239,68,68,0.06);animation:spin 32s linear infinite reverse;transform:translate(-50%,-50%);}
+.orb3{width:650px;height:650px;border-color:rgba(59,130,246,0.08);animation:spin 50s linear infinite;transform:translate(-50%,-50%);}
+.odot{position:absolute;border-radius:50%;}
+.odot-b{width:8px;height:8px;background:var(--blue);box-shadow:0 0 16px var(--blue),0 0 40px rgba(59,130,246,0.5);top:-4px;left:50%;margin-left:-4px;}
+.odot-r{width:7px;height:7px;background:var(--red);box-shadow:0 0 14px var(--red),0 0 30px rgba(239,68,68,0.5);top:50%;left:-3.5px;margin-top:-3.5px;}
+.odot-w{width:5px;height:5px;background:#9ab;box-shadow:0 0 10px rgba(255,255,255,0.5);bottom:-2.5px;left:50%;margin-left:-2.5px;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.fbadge{position:absolute;background:rgba(7,9,15,0.88);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 16px;pointer-events:none;}
+.fb-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:3px;}
+.fb-val{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;}
+.fb1{top:20%;right:4%;border-color:rgba(59,130,246,0.3);animation:flt 7s ease-in-out infinite;}
+.fb2{top:55%;right:-1%;border-color:rgba(239,68,68,0.25);animation:flt 9s ease-in-out infinite 2s;}
+.fb3{bottom:18%;right:8%;animation:flt 6s ease-in-out infinite 1s;}
+@keyframes flt{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* MARQUEE */
+.mwrap{border-top:1px solid rgba(59,130,246,0.18);border-bottom:1px solid rgba(59,130,246,0.18);background:rgba(59,130,246,0.03);padding:13px 0;overflow:hidden;}
+.mtrack{display:flex;animation:mq 22s linear infinite;white-space:nowrap;}
+.mtrack:hover{animation-play-state:paused;}
+.marquee-item{font-family:'Climate Crisis',display;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);padding:0 20px;flex-shrink:0;}
+.mdot{color:var(--blue);margin:0 8px;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTIONS */
+.sec{padding:100px 64px;max-width:1220px;margin:0 auto;}
+.s-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.s-tag::before{content:'';display:block;width:22px;height:1px;background:var(--blue);}
+.s-title{font-family:'Climate Crisis',display;font-size:clamp(38px,5.5vw,74px);line-height:0.93;letter-spacing:-1px;margin-bottom:20px;}
+.ac-b{color:var(--blue);} .ac-r{color:var(--red);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center;margin-top:56px;}
+.aimg-wrap{position:relative;}
+.about-img{width:100%;border-radius:18px;object-fit:cover;aspect-ratio:3/4;object-position:top;filter:saturate(0.75) contrast(1.1);display:block;}
+.aimg-glow{position:absolute;inset:-1px;border-radius:19px;background:linear-gradient(135deg,rgba(59,130,246,0.5),transparent 50%,rgba(239,68,68,0.2));pointer-events:none;z-index:1;padding:1px;mask:linear-gradient(black,black) content-box,linear-gradient(black,black);mask-composite:exclude;}
+.abadges{position:absolute;display:flex;flex-direction:column;gap:10px;right:-22px;top:28%;}
+.ab{background:rgba(7,9,15,0.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:10px 16px;}
+.ab-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:3px;}
+.ab-val{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;}
+.ab.b{border-color:rgba(59,130,246,0.35);} .ab.r{border-color:rgba(239,68,68,0.3);}
+.about-body{font-size:15px;color:var(--dim2);line-height:1.85;margin-bottom:28px;}
+.about-body strong{color:var(--w);}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:38px;}
+.astat{background:var(--glass);border:1px solid var(--bdr);border-radius:12px;padding:20px;}
+.astat-num{font-family:'Climate Crisis',display;font-size:38px;color:var(--blue);line-height:1;margin-bottom:4px;}
+.astat-lbl{font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;}
+
+/* SERVICES */
+.svc-wrap{background:var(--bg2);padding:100px 0;}
+.svc-inner{max-width:1220px;margin:0 auto;padding:0 64px;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;}
+.svc-card{background:var(--glass);border:1px solid var(--bdr);border-radius:20px;padding:34px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.svc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(59,130,246,0.07),transparent 60%);pointer-events:none;}
+.svc-card.red::before{background:radial-gradient(ellipse at top left,rgba(239,68,68,0.07),transparent 60%);}
+.svc-card:hover{border-color:rgba(59,130,246,0.35);transform:translateY(-5px);}
+.svc-card.red:hover{border-color:rgba(239,68,68,0.35);}
+.svc-card.coming{opacity:0.45;pointer-events:none;}
+.svc-icon{width:50px;height:50px;border-radius:13px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.22);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:22px;}
+.svc-icon.red{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.2);}
+.svc-icon.gray{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.07);}
+.svc-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:10px;}
+.svc-desc{font-size:13.5px;color:var(--dim2);line-height:1.7;margin-bottom:22px;}
+.svc-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.svc-list li{font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);display:flex;gap:8px;align-items:flex-start;}
+.svc-list li::before{content:'▸';color:var(--blue);font-size:9px;flex-shrink:0;margin-top:1px;}
+.svc-card.red .svc-list li::before{color:var(--red);}
+.sc-badge{position:absolute;top:18px;right:18px;}
+.sc-logo{height:26px;opacity:0.85;}
+.coming-pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--dim);padding:4px 10px;border-radius:20px;}
+
+/* ── 3D ROTATING CAPABILITIES ── */
+.caps-wrap{padding:100px 0;background:var(--bg);overflow:hidden;}
+.caps-inner{max-width:1220px;margin:0 auto;padding:0 64px;}
+.caps-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:56px;}
+.caps-list{display:flex;flex-direction:column;gap:14px;}
+.cap-item{display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--glass);border:1px solid var(--bdr);border-radius:14px;transition:all .3s;cursor:default;}
+.cap-item:hover{border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.05);transform:translateX(6px);}
+.cap-item.red:hover{border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.04);}
+.cap-icon{width:40px;height:40px;border-radius:10px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cap-icon.red{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2);}
+.cap-text{}
+.cap-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:2px;}
+.cap-desc{font-size:12.5px;color:var(--dim2);}
+
+/* 3D Orbit Scene */
+.scene-3d{position:relative;width:100%;height:420px;display:flex;align-items:center;justify-content:center;perspective:800px;}
+.cube-wrap{position:relative;width:180px;height:180px;transform-style:preserve-3d;animation:rotateCube 16s linear infinite;}
+.cube-face{position:absolute;width:180px;height:180px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.25);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:'Climate Crisis',display;font-size:13px;letter-spacing:2px;color:rgba(59,130,246,0.7);text-align:center;backdrop-filter:blur(4px);}
+.face-front {transform:translateZ(90px);}
+.face-back  {transform:rotateY(180deg) translateZ(90px);}
+.face-left  {transform:rotateY(-90deg) translateZ(90px);}
+.face-right {transform:rotateY(90deg) translateZ(90px);}
+.face-top   {transform:rotateX(90deg) translateZ(90px);}
+.face-bottom{transform:rotateX(-90deg) translateZ(90px);}
+@keyframes rotateCube{0%{transform:rotateX(15deg) rotateY(0deg);}100%{transform:rotateX(15deg) rotateY(360deg);}}
+.orbit-3d{position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(59,130,246,0.15);animation:spin 12s linear infinite;top:50%;left:50%;transform:translate(-50%,-50%) rotateX(70deg);transform-style:preserve-3d;}
+.orbit-3d-2{position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(239,68,68,0.12);animation:spin 18s linear infinite reverse;top:50%;left:50%;transform:translate(-50%,-50%) rotateX(70deg) rotateZ(45deg);transform-style:preserve-3d;}
+.o3dot{position:absolute;width:10px;height:10px;border-radius:50%;top:-5px;left:50%;margin-left:-5px;}
+.o3dot-b{background:var(--blue);box-shadow:0 0 18px var(--blue),0 0 40px rgba(59,130,246,0.4);}
+.o3dot-r{background:var(--red);box-shadow:0 0 14px var(--red);}
+.floating-tag{position:absolute;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);padding:5px 12px;border-radius:20px;animation:flt 5s ease-in-out infinite;}
+.ft1{top:10%;left:5%;animation-delay:0s;}
+.ft2{top:15%;right:5%;color:var(--red);background:rgba(239,68,68,0.06);border-color:rgba(239,68,68,0.2);animation-delay:1.5s;}
+.ft3{bottom:15%;left:8%;animation-delay:0.8s;}
+.ft4{bottom:18%;right:5%;animation-delay:2.2s;}
+
+/* PORTFOLIO CAROUSEL */
+.carousel-section{padding:100px 0;}
+.carousel-head{max-width:1220px;margin:0 auto;padding:0 64px;display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:20px;}
+.carousel-arrows{display:flex;gap:10px;}
+.c-arr{width:50px;height:50px;border-radius:50%;background:var(--glass);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .22s;color:var(--w);font-size:18px;user-select:none;}
+.c-arr:hover{background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.4);transform:scale(1.08);}
+.carousel-track-wrap{position:relative;overflow:hidden;}
+.carousel-track-wrap::before,.carousel-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:10;pointer-events:none;}
+.carousel-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg) 0%,transparent 100%);}
+.carousel-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg) 0%,transparent 100%);}
+.carousel-track{display:flex;gap:20px;padding:10px 80px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.carousel-track::-webkit-scrollbar{display:none;}
+.carousel-slide{flex:0 0 65%;scroll-snap-align:center;}
+.cs-inner{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:9/12;border:1px solid var(--bdr);cursor:pointer;transition:border-color .3s,transform .3s;}
+.cs-inner:hover{border-color:rgba(59,130,246,0.4);transform:scale(1.01);}
+.cs-inner img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s;display:block;}
+.cs-inner:hover img{transform:scale(1.04);}
+.cs-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,15,0.95) 0%,rgba(7,9,15,0.3) 40%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:22px 24px;}
+.cs-meta{flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+.cs-cat{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:5px;}
+.cs-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px;}
+.cs-year{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);}
+.cs-zoom{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(59,130,246,0.18);border:1px solid rgba(59,130,246,0.35);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--blue2);opacity:0;transition:opacity .3s;}
+.cs-inner:hover .cs-zoom{opacity:1;}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:20px;padding:0 80px;}
+.cdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all .3s;cursor:pointer;border:none;}
+.cdot.active{background:var(--blue);width:24px;border-radius:3px;}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(4,6,10,0.96);backdrop-filter:blur(20px);z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;}
+.lb.open{opacity:1;pointer-events:all;}
+.lb-inner{position:relative;max-width:90vw;max-height:90vh;display:flex;align-items:center;gap:16px;}
+.lb-img-wrap{position:relative;max-height:88vh;display:flex;align-items:center;justify-content:center;}
+.lb-img-wrap img{max-height:82vh;max-width:85vw;object-fit:contain;border-radius:12px;display:block;}
+.lb-info{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(to top,rgba(7,9,15,0.9),transparent);border-radius:0 0 12px 12px;}
+.lb-cat{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:4px;}
+.lb-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;}
+.lb-close{position:fixed;top:24px;right:28px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:var(--w);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:10;}
+.lb-close:hover{background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.4);}
+.lb-nav{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:var(--w);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.lb-nav:hover{background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.4);}
+.lb-counter{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--dim);}
+
+/* VIDEO COMING SOON */
+.vcs-wrap{background:var(--bg2);padding:80px 0;overflow:hidden;position:relative;}
+.vcs-inner{max-width:1220px;margin:0 auto;padding:0 64px;position:relative;z-index:1;}
+.vcs-card{border:1px solid rgba(239,68,68,0.25);border-radius:24px;padding:60px 48px;position:relative;overflow:hidden;background:rgba(239,68,68,0.03);display:flex;align-items:center;justify-content:space-between;gap:40px;}
+.vcs-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 20% 50%,rgba(239,68,68,0.07),transparent 65%);pointer-events:none;}
+.vcs-text{position:relative;z-index:1;}
+.vcs-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.vcs-tag::before{content:'';display:block;width:20px;height:1px;background:var(--red);}
+.vcs-title{font-family:'Climate Crisis',display;font-size:clamp(36px,6vw,72px);line-height:0.92;letter-spacing:-1px;margin-bottom:16px;}
+.vcs-title .hl{color:var(--red);}
+.vcs-desc{font-size:15px;color:var(--dim2);max-width:420px;line-height:1.75;}
+.vcs-right{position:relative;z-index:1;flex-shrink:0;text-align:center;}
+.vcs-lock{width:120px;height:120px;border-radius:50%;background:rgba(239,68,68,0.08);border:2px solid rgba(239,68,68,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;}
+.vcs-lock-icon{font-size:48px;}
+.lock-pulse{position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(239,68,68,0.2);animation:pulse-r 2.5s ease-out infinite;}
+.lock-pulse2{position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(239,68,68,0.1);animation:pulse-r 2.5s ease-out infinite 0.6s;}
+@keyframes pulse-r{0%{transform:scale(1);opacity:1;}100%{transform:scale(1.3);opacity:0;}}
+.vcs-pill{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--red);padding:8px 20px;border-radius:20px;display:inline-block;}
+
+/* PROCESS */
+.proc-wrap{background:var(--bg);padding:100px 0;}
+.proc-inner{max-width:1220px;margin:0 auto;padding:0 64px;}
+.proc-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px;border:1px solid var(--bdr);border-radius:20px;overflow:hidden;}
+.proc-step{padding:48px 34px;background:var(--glass);border-right:1px solid var(--bdr);transition:background .3s;}
+.proc-step:last-child{border-right:none;}
+.proc-step:hover{background:var(--glass2);}
+.ps-num{font-family:'Climate Crisis',display;font-size:70px;line-height:1;color:rgba(59,130,246,0.14);margin-bottom:18px;transition:color .3s;}
+.proc-step:hover .ps-num{color:rgba(59,130,246,0.3);}
+.ps-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;}
+.ps-desc{font-size:13.5px;color:var(--dim2);line-height:1.7;}
+
+/* TESTIMONIALS */
+.testi-wrap{padding:100px 64px;max-width:1220px;margin:0 auto;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
+.tcard{background:var(--glass);border:1px solid var(--bdr);border-radius:16px;padding:28px 24px;transition:border-color .3s,transform .3s;}
+.tcard:hover{border-color:rgba(59,130,246,0.2);transform:translateY(-3px);}
+.tcard.center{background:rgba(59,130,246,0.05);border-color:rgba(59,130,246,0.2);}
+.tcard.placeholder{opacity:0.4;}
+.tquote{font-size:30px;color:var(--blue);margin-bottom:12px;line-height:1;opacity:0.5;}
+.ttext{font-size:14px;color:var(--dim2);line-height:1.75;margin-bottom:20px;font-style:italic;}
+.tname{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+.trole{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:56px;}
+.contact-big{font-family:'Climate Crisis',display;font-size:clamp(38px,5.5vw,80px);line-height:0.93;margin-bottom:22px;}
+.contact-big .ac-b{color:var(--blue);}
+.contact-sub{font-size:15px;color:var(--dim2);line-height:1.75;max-width:360px;}
+.clinks{display:flex;flex-direction:column;gap:12px;}
+.clink{display:flex;align-items:center;gap:16px;padding:18px 22px;background:var(--glass);border:1px solid var(--bdr);border-radius:14px;text-decoration:none;color:var(--w);transition:all .25s;}
+.clink:hover{border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.06);transform:translateX(6px);}
+.clink.wa:hover{border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.05);}
+.ci{width:40px;height:40px;border-radius:10px;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.clink.wa .ci{background:rgba(34,197,94,0.1);}
+.cl-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:2px;}
+.cl-val{font-size:13.5px;font-weight:500;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--bdr);padding:60px;text-align:center;overflow:hidden;}
+.foot-big{font-family:'Climate Crisis',display;font-size:clamp(48px,10vw,130px);line-height:0.9;letter-spacing:-2px;background:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(59,130,246,0.2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:24px;}
+.foot-motto{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:32px;}
+.foot-motto span{color:var(--blue);}
+.foot-socials{display:flex;justify-content:center;gap:16px;margin-bottom:28px;flex-wrap:wrap;}
+.fsoc{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:all .22s;}
+.fsoc:hover{background:rgba(59,130,246,0.12);border-color:rgba(59,130,246,0.35);transform:translateY(-3px);}
+.foot-copy{font-family:'DM Mono',monospace;font-size:10px;color:rgba(106,123,154,0.5);letter-spacing:1px;}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .caps-layout{grid-template-columns:1fr;}
+  .scene-3d{height:260px;}
+  .testi-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid .tcard:nth-child(3){display:none;}
+  .vcs-card{flex-direction:column;text-align:center;}
+  .vcs-desc{max-width:100%;}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:110px 28px 32px;}
+  .hero-right{height:80vw;max-height:520px;}
+  .hero-photo{width:100%;height:100%;object-position:top center;}
+  .orb1{width:200px;height:200px;}
+  .orb2{width:280px;height:280px;}
+  .orb3{display:none;}
+  .fb2,.fb3{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .abadges{right:-8px;}
+  .svc-grid{grid-template-columns:1fr;}
+  .carousel-slide{flex:0 0 82%;}
+  .proc-steps{grid-template-columns:1fr;}
+  .proc-step{border-right:none;border-bottom:1px solid var(--bdr);}
+  .contact-grid{grid-template-columns:1fr;gap:44px;}
+  .sec,.testi-wrap{padding:70px 28px;}
+  .svc-inner,.proc-inner,.caps-inner,.vcs-inner{padding:0 28px;}
+  .carousel-head{padding:0 28px;}
+  .carousel-track{padding:10px 28px 30px;}
+  .carousel-track-wrap::before,.carousel-track-wrap::after{width:28px;}
+  footer{padding:44px 28px;}
+}
+@media(max-width:600px){
+  nav{padding:16px 20px;}
+  .hero-left{padding:100px 20px 28px;}
+  .astats{grid-template-columns:1fr 1fr;}
+  .carousel-slide{flex:0 0 90%;}
+  .cs-title{font-size:15px;}
+  .testi-grid{grid-template-columns:1fr;}
+  .testi-grid .tcard:nth-child(2){display:none;}
+  .foot-big{font-size:clamp(36px,15vw,90px);}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cdot"></div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <button class="lb-nav" id="lb-prev" onclick="lbNav(-1)">←</button>
+  <div class="lb-img-wrap">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-info">
+      <div class="lb-cat" id="lb-cat"></div>
+      <div class="lb-title" id="lb-title"></div>
+    </div>
+  </div>
+  <button class="lb-nav" id="lb-next" onclick="lbNav(1)">→</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-links">
+    <a href="#about" onclick="closeMenu()"><span class="ml">01</span>About</a>
+    <a href="#services" onclick="closeMenu()"><span class="ml">02</span>Services</a>
+    <a href="#work" onclick="closeMenu()"><span class="ml">03</span>Work</a>
+    <a href="#capabilities" onclick="closeMenu()"><span class="ml">04</span>I Can Build</a>
+    <a href="#process" onclick="closeMenu()"><span class="ml">05</span>Process</a>
+    <a href="#contact" onclick="closeMenu()"><span class="ml">06</span>Contact</a>
+  </div>
+  <p class="menu-foot">frusteveakonnibryan@gmail.com</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SB<span>.</span></a>
+  <button class="hamburger" id="hbtn" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home" style="padding:0;max-width:none;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <svg class="deco-svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="glow"><feGaussianBlur stdDeviation="4" result="cb"/><feMerge><feMergeNode in="cb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow2"><feGaussianBlur stdDeviation="2" result="cb"/><feMerge><feMergeNode in="cb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path d="M-50 220 Q 350 120 750 260 T 1450 200" stroke="rgba(59,130,246,0.2)" stroke-width="1.5" fill="none" filter="url(#glow)">
+      <animate attributeName="d" dur="10s" repeatCount="indefinite" values="M-50 220 Q 350 120 750 260 T 1450 200;M-50 240 Q 300 100 800 280 T 1450 180;M-50 220 Q 350 120 750 260 T 1450 200"/>
+    </path>
+    <path d="M-50 620 Q 450 520 900 660 T 1450 600" stroke="rgba(239,68,68,0.15)" stroke-width="1" fill="none" filter="url(#glow)">
+      <animate attributeName="d" dur="14s" repeatCount="indefinite" values="M-50 620 Q 450 520 900 660 T 1450 600;M-50 600 Q 400 540 950 630 T 1450 620;M-50 620 Q 450 520 900 660 T 1450 600"/>
+    </path>
+    <g filter="url(#glow2)">
+      <line x1="80" y1="380" x2="140" y2="380" stroke="rgba(59,130,246,0.7)" stroke-width="2"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.5s" repeatCount="indefinite"/></line>
+      <line x1="80" y1="396" x2="140" y2="396" stroke="rgba(59,130,246,0.7)" stroke-width="2"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.5s" repeatCount="indefinite" begin="0.4s"/></line>
+      <line x1="98" y1="368" x2="90" y2="410" stroke="rgba(59,130,246,0.7)" stroke-width="2"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.5s" repeatCount="indefinite" begin="0.2s"/></line>
+      <line x1="116" y1="368" x2="108" y2="410" stroke="rgba(59,130,246,0.7)" stroke-width="2"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.5s" repeatCount="indefinite" begin="0.6s"/></line>
+    </g>
+    <g filter="url(#glow2)">
+      <path d="M 200 700 L 248 724 L 200 748" stroke="rgba(239,68,68,0.8)" stroke-width="2" fill="none"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" repeatCount="indefinite"/></path>
+      <line x1="168" y1="724" x2="248" y2="724" stroke="rgba(239,68,68,0.6)" stroke-width="2"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3s" repeatCount="indefinite" begin="0.2s"/></line>
+    </g>
+    <circle cx="820" cy="420" r="200" stroke="rgba(59,130,246,0.08)" stroke-width="1.5" fill="none"><animate attributeName="r" values="180;240;180" dur="9s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="420" r="320" stroke="rgba(59,130,246,0.04)" stroke-width="1" fill="none"><animate attributeName="r" values="300;360;300" dur="13s" repeatCount="indefinite"/></circle>
+  </svg>
+
+  <div class="hero-left rev">
+    <div class="hero-eyebrow">Designer · Builder · Hunter</div>
+    <h1 class="hero-name"><span class="l1">STEPH</span><span class="l2">BRYAN</span></h1>
+    <p class="hero-tagline">I build <strong>visual identities</strong> that speak before you do, cut <strong>stories</strong> that move people, and craft <strong>digital experiences</strong> that outlast the moment.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-p">View My Work ↓</a>
+      <a href="https://wa.me/237695256905?text=Greetings,%20I%27m%20interested%20in%20your%20services,%20contacting%20from%20your%20portfolio%20-%20let%27s%20work" class="btn-wa" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-wrap">
+      <div class="orbit orb1"><div class="odot odot-b"></div></div>
+      <div class="orbit orb2"><div class="odot odot-r"></div></div>
+      <div class="orbit orb3"><div class="odot odot-w"></div></div>
+      <img class="hero-photo" src="./images/my_profile.jpeg" alt="">
+      <div class="fbadge fb1"><div class="fb-lbl">Based in</div><div class="fb-val">Bamenda, CM 🌍</div></div>
+      <div class="fbadge fb2"><div class="fb-lbl">Available for</div><div class="fb-val">Freelance Work ✓</div></div>
+      <div class="fbadge fb3"><div class="fb-lbl">Specialty</div><div class="fb-val">Design + Video</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mwrap">
+  <div class="mtrack"><span class="marquee-item">Graphic Design <span class="mdot">·</span> Video Editing <span class="mdot">·</span> SoftCuts <span class="mdot">·</span> Bamenda CM <span class="mdot">·</span> Cybersecurity <span class="mdot">·</span> Motion Design <span class="mdot">·</span> Freelancer <span class="mdot">·</span> Website Builder <span class="mdot">·</span> </span><span class="marquee-item">Graphic Design <span class="mdot">·</span> Video Editing <span class="mdot">·</span> SoftCuts <span class="mdot">·</span> Bamenda CM <span class="mdot">·</span> Cybersecurity <span class="mdot">·</span> Motion Design <span class="mdot">·</span> Freelancer <span class="mdot">·</span> Website Builder <span class="mdot">·</span> </span><span class="marquee-item">Graphic Design <span class="mdot">·</span> Video Editing <span class="mdot">·</span> SoftCuts <span class="mdot">·</span> Bamenda CM <span class="mdot">·</span> Cybersecurity <span class="mdot">·</span> Motion Design <span class="mdot">·</span> Freelancer <span class="mdot">·</span> Website Builder <span class="mdot">·</span> </span><span class="marquee-item">Graphic Design <span class="mdot">·</span> Video Editing <span class="mdot">·</span> SoftCuts <span class="mdot">·</span> Bamenda CM <span class="mdot">·</span> Cybersecurity <span class="mdot">·</span> Motion Design <span class="mdot">·</span> Freelancer <span class="mdot">·</span> Website Builder <span class="mdot">·</span> </span><span class="marquee-item">Graphic Design <span class="mdot">·</span> Video Editing <span class="mdot">·</span> SoftCuts <span class="mdot">·</span> Bamenda CM <span class="mdot">·</span> Cybersecurity <span class="mdot">·</span> Motion Design <span class="mdot">·</span> Freelancer <span class="mdot">·</span> Website Builder <span class="mdot">·</span> </span></div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="s-tag rev">01 — About me</div>
+  <h2 class="s-title rev">I DON'T JUST<br><span class="ac-b">CREATE.</span><br>I <span class="ac-r">ELEVATE.</span></h2>
+  <div class="about-grid">
+    <div class="aimg-wrap rev">
+      <img class="about-img" src="./images/Profile2.jpg" alt="">
+      <div class="aimg-glow"></div>
+      <div class="abadges">
+        <div class="ab b"><div class="ab-lbl">Status</div><div class="ab-val">Open to Work ✓</div></div>
+        <div class="ab r"><div class="ab-lbl">Location</div><div class="ab-val">Bamenda, CM</div></div>
+        <div class="ab"><div class="ab-lbl">Mode</div><div class="ab-val">Freelance</div></div>
+      </div>
+    </div>
+    <div class="rev">
+      <p class="about-body">I'm <strong>Fru Akonni Steph-Bryan</strong> — a designer, video editor, and cybersecurity practitioner from Bamenda, Cameroon. I started in web development, evolved into visual storytelling under <strong>SoftCuts</strong>, and I'm building a freelance creative practice that speaks for itself.</p>
+      <p class="about-body">My work lives at the intersection of <strong>aesthetics and purpose</strong>. Every flyer I design, every video I cut — it has to <em>mean something</em>. I don't do generic. I don't do ordinary. I'm building a body of work that speaks before I do.</p>
+      <div class="astats">
+        <div class="astat"><div class="astat-num">5+</div><div class="astat-lbl">Design Works</div></div>
+        <div class="astat"><div class="astat-num">1+</div><div class="astat-lbl">Year Creating</div></div>
+        <div class="astat"><div class="astat-num">3</div><div class="astat-lbl">Creative Brands</div></div>
+        <div class="astat"><div class="astat-num">∞</div><div class="astat-lbl">Vision</div></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="https://wa.me/237695256905?text=Greetings,%20I%27m%20interested%20in%20your%20services,%20contacting%20from%20your%20portfolio%20-%20let%27s%20work" class="btn-p" target="_blank">Let's Work Together</a>
+        <a href="https://www.linkedin.com/in/fru-akonni-steph-bryan-nche-376476337/" class="btn-g" target="_blank">LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="svc-wrap" id="services">
+  <div class="svc-inner">
+    <div class="s-tag rev">02 — What I do</div>
+    <h2 class="s-title rev">BUILT TO<br><span class="ac-b">STAND OUT.</span></h2>
+    <div class="svc-grid">
+      <div class="svc-card rev">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-name">Graphic Design</div>
+        <div class="svc-desc">Bold visuals that make your brand impossible to ignore. Flyers, logos, social content — built with precision and intent.</div>
+        <ul class="svc-list">
+          <li>Social Media Flyers & Banners</li>
+          <li>Logo & Brand Identity</li>
+          <li>Event Posters & Promotions</li>
+          <li>Print & Digital Materials</li>
+        </ul>
+      </div>
+      <div class="svc-card red rev">
+        <div class="svc-icon red">🎬</div>
+        <div class="svc-name">Video Editing</div>
+        <div class="svc-desc">Cinematic storytelling from the first frame. Powered by Premiere Pro & After Effects — cut to move people.</div>
+        <ul class="svc-list">
+          <li>Event Coverage & Highlights</li>
+          <li>Cinematic Short Films</li>
+          <li>Social Media Reels & Content</li>
+          <li>Advanced Color Grading</li>
+        </ul>
+        <div class="sc-badge">
+          <img class="sc-logo" width="50px" height="70px" src="./images/softcuts no bg.png" alt="SoftCuts">
+        </div>
+      </div>
+      <div class="svc-card coming rev">
+        <div class="svc-icon gray">💻</div>
+        <div class="svc-name">Web & Tech</div>
+        <div class="svc-desc">Portfolio websites, landing pages and digital products — coming as I complete my cybersecurity roadmap in 2026.</div>
+        <ul class="svc-list">
+          <li>Portfolio Websites</li>
+          <li>Landing Pages</li>
+          <li>Security Audits</li>
+          <li>Automation & AI Agents</li>
+        </ul>
+        <div class="sc-badge"><span class="coming-pill">Coming Soon</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO CAROUSEL -->
+<div class="carousel-section" id="work">
+  <div class="carousel-head">
+    <div>
+      <div class="s-tag rev">03 — Portfolio</div>
+      <h2 class="s-title rev">SELECTED<br><span class="ac-b">WORK.</span></h2>
+    </div>
+    <div class="carousel-arrows rev">
+      <button class="c-arr" id="prev-btn" aria-label="Previous">←</button>
+      <button class="c-arr" id="next-btn" aria-label="Next">→</button>
+    </div>
+  </div>
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carousel"><div class="carousel-slide" data-idx="0">
+      <div class="cs-inner" onclick="openLightbox(0)">
+       <img src="./design_images/design1.jpg" alt="">
+        <div class="cs-overlay">
+          <div class="cs-meta">
+            <div class="cs-cat">Video · SoftCuts</div>
+            <div class="cs-title">Crafting Visual Fire</div>
+            <div class="cs-year">2025</div>
+          </div>
+          <div class="cs-zoom">⊕</div>
+        </div>
+      </div>
+    </div><div class="carousel-slide" data-idx="1">
+      <div class="cs-inner" onclick="openLightbox(1)">
+       <img src="./design_images/design2.jpg" alt="">
+        <div class="cs-overlay">
+          <div class="cs-meta">
+            <div class="cs-cat">Graphic Design</div>
+            <div class="cs-title">Ayossa Network — Forex Mastery</div>
+            <div class="cs-year">2026</div>
+          </div>
+          <div class="cs-zoom">⊕</div>
+        </div>
+      </div>
+    </div><div class="carousel-slide" data-idx="2">
+      <div class="cs-inner" onclick="openLightbox(2)">
+        <img src="./design_images/design3.jpg" alt="">
+        <div class="cs-overlay">
+          <div class="cs-meta">
+            <div class="cs-cat">Graphic Design · GeP</div>
+            <div class="cs-title">Call for Interns</div>
+            <div class="cs-year">2026</div>
+          </div>
+          <div class="cs-zoom">⊕</div>
+        </div>
+      </div>
+    </div><div class="carousel-slide" data-idx="3">
+      <div class="cs-inner" onclick="openLightbox(3)">
+        <img src="./design_images/Sir Herncho flyer.jpg" alt="">
+        <div class="cs-overlay">
+          <div class="cs-meta">
+            <div class="cs-cat">Brand Apostle - flyer</div>
+            <div class="cs-title">Branding Masterclass</div>
+            <div class="cs-year">2026</div>
+          </div>
+          <div class="cs-zoom">⊕</div>
+        </div>
+      </div>
+    </div><div class="carousel-slide" data-idx="4">
+      <div class="cs-inner" onclick="openLightbox(4)">
+        <img src="./design_images/womens day.png" alt="">
+        <div class="cs-overlay">
+          <div class="cs-meta">
+            <div class="cs-cat">Womens Day</div>
+            <div class="cs-title">Celebrating the women who shape Us.</div>
+            <div class="cs-year">2026</div>
+          </div>
+          <div class="cs-zoom">⊕</div>
+        </div>
+      </div>
+    </div>
+  
+      <div class="carousel-slide" data-idx="6">
+      <div class="cs-inner" onclick="openLightbox(5)">
+        <img src="./design_images/design5.jpg" alt="">
+        <div class="cs-overlay">
+          <div class="cs-meta">
+            <div class="cs-cat">GeP Protech Academy flyer</div>
+            <div class="cs-title">Call for interns</div>
+            <div class="cs-year">2026</div>
+          </div>
+          <div class="cs-zoom">⊕</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="carousel-dots" id="dots-wrap">
+    <button class="cdot active" data-idx="0"></button>
+    <button class="cdot" data-idx="1"></button>
+    <button class="cdot" data-idx="2"></button>
+    <button class="cdot" data-idx="3"></button>
+    <button class="cdot" data-idx="4"></button>
+  </div>
+</div>
+
+<!-- VIDEO EDITING COMING SOON (LOCKED) -->
+<div class="vcs-wrap">
+  <div class="vcs-inner">
+    <div class="vcs-card rev">
+      <div class="vcs-text">
+        <div class="vcs-tag">🎬 Video Portfolio</div>
+        <div class="vcs-title">VIDEO<br>CONTENT<br><span class="hl">COMING SOON.</span></div>
+        <p class="vcs-desc">My video editing reel is being assembled — cinematic short films, event highlights, and SoftCuts productions. It's locked right now, but it won't be for long. Follow me on Instagram to be the first to see it drop.</p>
+        <br>
+        <a href="https://www.instagram.com/bryan_parsi?igsh=b2d5dTI4YmljNzVj" class="btn-wa" target="_blank" style="display:inline-flex;">📸 Follow for Updates</a>
+      </div>
+      <div class="vcs-right">
+        <div class="vcs-lock">
+          <div class="lock-pulse"></div>
+          <div class="lock-pulse2"></div>
+          <div class="vcs-lock-icon">🔒</div>
+        </div>
+        <div class="vcs-pill">LOCKED · RELEASING SOON</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPABILITIES / WHAT I CAN BUILD -->
+<div class="caps-wrap" id="capabilities">
+  <div class="caps-inner">
+    <div class="s-tag rev">04 — What I can build for you</div>
+    <h2 class="s-title rev">YOUR VISION.<br><span class="ac-b">MY CRAFT.</span></h2>
+    <div class="caps-layout">
+      <div class="caps-list rev">
+        <div class="cap-item">
+          <div class="cap-icon">🎨</div>
+          <div class="cap-text"><div class="cap-title">Social Media Flyers & Graphics</div><div class="cap-desc">Eye-catching promotional content for Instagram, Facebook & print</div></div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🏷️</div>
+          <div class="cap-text"><div class="cap-title">Logo & Brand Identity</div><div class="cap-desc">Visual identities that are unique, memorable, and built to scale</div></div>
+        </div>
+        <div class="cap-item red">
+          <div class="cap-icon red">🎬</div>
+          <div class="cap-text"><div class="cap-title">Video Editing & Videography</div><div class="cap-desc">From raw footage to cinematic stories — events, reels, short films</div></div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">🌐</div>
+          <div class="cap-text"><div class="cap-title">Portfolio Websites</div><div class="cap-desc">Premium portfolio sites like this one — built for creatives, founders & freelancers</div></div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon">💼</div>
+          <div class="cap-text"><div class="cap-title">Full Business Websites</div><div class="cap-desc">Complete websites for businesses, agencies, and service providers</div></div>
+        </div>
+        <div class="cap-item red">
+          <div class="cap-icon red">📱</div>
+          <div class="cap-text"><div class="cap-title">Landing Pages</div><div class="cap-desc">High-converting pages designed to turn visitors into clients</div></div>
+        </div>
+      </div>
+
+      <!-- 3D Scene -->
+      <div class="scene-3d rev">
+        <div class="orbit-3d"><div class="odot o3dot o3dot-b"></div></div>
+        <div class="orbit-3d-2"><div class="odot o3dot o3dot-r"></div></div>
+        <div class="cube-wrap">
+          <div class="cube-face face-front">DESIGN</div>
+          <div class="cube-face face-back">VIDEO</div>
+          <div class="cube-face face-left">BUILD</div>
+          <div class="cube-face face-right">CODE</div>
+          <div class="cube-face face-top">CREATE</div>
+          <div class="cube-face face-bottom">ELEVATE</div>
+        </div>
+        <div class="floating-tag ft1">Graphic Design</div>
+        <div class="floating-tag ft2">Video Editing</div>
+        <div class="floating-tag ft3">Web Dev</div>
+        <div class="floating-tag ft4">Freelancer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="proc-wrap" id="process">
+  <div class="proc-inner">
+    <div class="s-tag rev">05 — How I work</div>
+    <h2 class="s-title rev">THE<br><span class="ac-b">PROCESS.</span></h2>
+    <div class="proc-steps">
+      <div class="proc-step rev">
+        <div class="ps-num">01</div>
+        <div class="ps-title">We Talk</div>
+        <p class="ps-desc">You bring your idea, your brand, your story. I listen deeply. We align on vision before anything is created.</p>
+      </div>
+      <div class="proc-step rev">
+        <div class="ps-num">02</div>
+        <div class="ps-title">I Create</div>
+        <p class="ps-desc">No templates, no shortcuts. Every output is built from scratch with your brand's identity at the center.</p>
+      </div>
+      <div class="proc-step rev">
+        <div class="ps-num">03</div>
+        <div class="ps-title">You Elevate</div>
+        <p class="ps-desc">You receive work that performs. We refine until it's exactly right — then you take it to the world.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-wrap" id="testimonials">
+  <div class="s-tag rev">06 — What they say</div>
+  <h2 class="s-title rev">CLIENT<br><span class="ac-r">VOICES.</span></h2>
+  <div class="testi-grid">
+    <div class="tcard center rev">
+      <div class="tquote">"</div>
+      <p class="ttext">The design work Steph-Bryan delivered for our academy was outstanding — professional, on-brand, and impactful. The quality speaks for itself.</p>
+      <div class="tname">GeP ProTech Academy</div>
+      <div class="trole">Cybersecurity Training Institute · Bamenda</div>
+    </div>
+    <div class="tcard placeholder rev">
+      <div class="tquote">"</div>
+      <p class="ttext">This spot is reserved for your testimonial. Work with me — and let's put your story right here.</p>
+      <div class="tname">— Coming Soon</div>
+      <div class="trole">Upcoming Client</div>
+    </div>
+    <div class="tcard placeholder rev">
+      <div class="tquote">"</div>
+      <p class="ttext">Great things take great work. I'm building a track record — your project could be featured right here.</p>
+      <div class="tname">— Coming Soon</div>
+      <div class="trole">Upcoming Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="s-tag rev">07 — Let's connect</div>
+  <div class="contact-grid">
+    <div class="rev">
+      <div class="contact-big">GOT A<br><span class="ac-b">PROJECT?</span><br>LET'S GO.</div>
+      <p class="contact-sub">Whether you need a flyer tomorrow, a video edit this week, or a full website — I'm ready. Drop me a message and let's make something unforgettable.</p>
+    </div>
+    <div class="clinks rev">
+      <a href="https://wa.me/237695256905?text=Greetings,%20I%27m%20interested%20in%20your%20services,%20contacting%20from%20your%20portfolio%20-%20let%27s%20work" class="clink wa" target="_blank">
+        <div class="ci">💬</div>
+        <div><div class="cl-lbl">WhatsApp — Fastest Response</div><div class="cl-val">Chat with me directly →</div></div>
+      </a>
+      <a href="mailto:frusteveakonnibryan@gmail.com" class="clink" target="_blank">
+        <div class="ci">✉️</div>
+        <div><div class="cl-lbl">Email</div><div class="cl-val">frusteveakonnibryan@gmail.com</div></div>
+      </a>
+      <a href="https://www.instagram.com/bryan_parsi?igsh=b2d5dTI4YmljNzVj" class="clink" target="_blank">
+        <div class="ci">📸</div>
+        <div><div class="cl-lbl">Instagram</div><div class="cl-val">@steph-bryans</div></div>
+      </a>
+      <a href="https://web.facebook.com/profile.php?id=61550657953021" class="clink" target="_blank">
+        <div class="ci">🔵</div>
+        <div><div class="cl-lbl">Facebook</div><div class="cl-val">Steph-Bryan </div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/fru-akonni-steph-bryan-nche-376476337/" class="clink" target="_blank">
+        <div class="ci">💼</div>
+        <div><div class="cl-lbl">LinkedIn</div><div class="cl-val">Fru Akonni Steph-Bryan Nche</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-big">STEPH-BRYAN</div>
+  <div class="foot-motto">Make it. <span>Mean it.</span> Move the world.</div>
+ 
+  <div class="foot-copy">© 2026 Steph-Bryan · Bamenda, Cameroon · All rights reserved</div>
+</footer>
+
+<script>
+let lbIdx=0;
+
+function openLightbox(i){
+  lbIdx=i;
+  renderLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNav(dir){
+  lbIdx=(lbIdx+dir+lbData.length)%lbData.length;
+  renderLb();
+}
+function renderLb(){
+  const d=lbData[lbIdx];
+  document.getElementById('lb-img').src=d.src;
+  document.getElementById('lb-cat').textContent=d.cat;
+  document.getElementById('lb-title').textContent=d.title;
+  document.getElementById('lb-counter').textContent=(lbIdx+1)+' / '+lbData.length;
+}
+document.getElementById('lb').addEventListener('click',function(e){
+  if(e.target===this)closeLb();
+});
+document.addEventListener('keydown',e=>{
+  const lb=document.getElementById('lb');
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowRight')lbNav(1);
+  if(e.key==='ArrowLeft')lbNav(-1);
+});
+
+// Touch swipe on lightbox
+let lbTx=0;
+document.getElementById('lb').addEventListener('touchstart',e=>lbTx=e.touches[0].clientX,{passive:true});
+document.getElementById('lb').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-lbTx;
+  if(Math.abs(dx)>50)lbNav(dx<0?1:-1);
+});
+
+// Cursor
+const cur=document.getElementById('cursor'),cdot=document.getElementById('cdot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';});
+(function anim(){cx+=(mx-cx)*.1;cy+=(my-cy)*.1;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.cs-inner,.cap-item,.svc-card,.tcard,.clink').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('hov'));
+});
+
+// Menu
+function toggleMenu(){document.getElementById('menuOverlay').classList.toggle('open');document.getElementById('hbtn').classList.toggle('open');}
+function closeMenu(){document.getElementById('menuOverlay').classList.remove('open');document.getElementById('hbtn').classList.remove('open');}
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*50);obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Carousel
+const track=document.getElementById('carousel');
+const slides=track.querySelectorAll('.carousel-slide');
+const dotEls=document.querySelectorAll('.cdot');
+let cur_=0;
+function goTo(idx){
+  if(idx<0)idx=slides.length-1;
+  if(idx>=slides.length)idx=0;
+  cur_=idx;
+  const sw=slides[0].offsetWidth+20;
+  const trackW=track.offsetWidth;
+  const offset=Math.max(0, idx*sw-(trackW/2-sw/2));
+  track.scrollTo({left:offset,behavior:'smooth'});
+  dotEls.forEach((d,i)=>d.classList.toggle('active',i===cur_));
+}
+document.getElementById('prev-btn').onclick=()=>goTo(cur_-1);
+document.getElementById('next-btn').onclick=()=>goTo(cur_+1);
+dotEls.forEach(d=>d.addEventListener('click',()=>goTo(parseInt(d.dataset.idx))));
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='ArrowRight')goTo(cur_+1);
+  if(e.key==='ArrowLeft')goTo(cur_-1);
+});
+let autoT=setInterval(()=>goTo(cur_+1),5000);
+track.addEventListener('mouseenter',()=>clearInterval(autoT));
+track.addEventListener('mouseleave',()=>{autoT=setInterval(()=>goTo(cur_+1),5000);});
+track.addEventListener('scroll',()=>{
+  const sw=slides[0].offsetWidth+20;
+  const trackW=track.offsetWidth;
+  const estimated=Math.round((track.scrollLeft+trackW/2-sw/2)/sw);
+  const idx=Math.max(0,Math.min(estimated,slides.length-1));
+  if(idx!==cur_){cur_=idx;dotEls.forEach((d,i)=>d.classList.toggle('active',i===cur_));}
+});
+</script>
+</body>
+</html>
